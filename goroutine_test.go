@@ -10,9 +10,22 @@ func RunHelloWorld() {
 	fmt.Println("Hello world")
 }
 
+func DisplayNumber(number int) {
+	fmt.Println("Display", number)
+}
+
 func TestCreateGoroutine(t *testing.T) {
 	go RunHelloWorld() // running secara acynchronous, tidak ditunggu sampai selesai
 	fmt.Println("Aw")
 
 	time.Sleep(1 * time.Second) // bengong untuk melihat go routine nya jalan
+}
+
+func TestManyGoroutine(t *testing.T) {
+	for i := range 1000 {
+		go DisplayNumber(i) // ini pakai go routine, nanti hasilnya tidak urut
+		// tidak urut karena running nya asynchronous
+		// go routine ini ibarat aplikasi di dalam aplikasinya.
+	}
+	time.Sleep(5 * time.Second)
 }
