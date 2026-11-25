@@ -3,19 +3,21 @@ package belajar_golang_goroutine
 import (
 	"fmt"
 	"testing"
+	"time"
 )
 
 func TestCreateChannel(t *testing.T) {
 	channel := make(chan string) // membuat channel
 	defer close(channel)         // pastikan ditutup
 
-	channel <- "Annas" // mengirim data ke channel
+	go func() {
+		time.Sleep(3 * time.Second)
+		channel <- "Annas"
+		fmt.Println("Selesai mengirim data ke channel")
+	}()
 
-	var data string  // deklarasi
-	data = <-channel // mengambil data dari channel, dimassukkan ke var data
+	data := <-channel
+	fmt.Println(data)
 
-	// atau
-	datanama := <-channel
-
-	fmt.Println(<-channel) // langsung dikirim ke parameter dari channel
+	time.Sleep(3 * time.Second)
 }
