@@ -21,3 +21,12 @@ func TestCreateChannel(t *testing.T) {
 
 	time.Sleep(3 * time.Second)
 }
+
+func TestBufferedChannel(t *testing.T) {
+	channel := make(chan string, 1) // tambahkan buffer channelnya
+	defer close(channel)
+
+	channel <- "Annas"
+
+	fmt.Println("selesai")
+}
